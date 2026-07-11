@@ -54,7 +54,7 @@ ACF_HEADER_TEMPLATE = (
     "//      ENCRYPTED: NO\n"
     "//    ENCRYPT_KEY:\n"
     "//COMPRESSED_MODE: {compressed_mode}\n"
-    "//      GENERATOR: HME ACF/BIN Tool, {date}\n"
+    "//      GENERATOR: HME ACF/BIN Tool V1.3\n"
     "//    DATE & TIME: {datetime}\n"
     "//==========================================="
 )
@@ -91,12 +91,10 @@ def build_acf_header(device_name=None, compressed_mode=None):
     if compressed_mode is None:
         compressed_mode = 'NO'
     now = datetime.datetime.now()
-    date_str = now.strftime('%b %d %Y')
     datetime_str = now.strftime('%b %d %Y - %H:%M:%S')
     header = ACF_HEADER_TEMPLATE.format(
         device_name=device_name,
         compressed_mode=compressed_mode,
-        date=date_str,
         datetime=datetime_str
     )
     return (header + '\n').encode('utf-8')
@@ -810,14 +808,17 @@ class AcfMergeApp:
                     header = read_acf_header(e.filepath)
                     if header:
                         acf_device = parse_device_from_header(header)
+                        # 从源ACF读取compressed_mode
+                        src_mode = self._parse_compressed_mode_from_header(header)
+                        if src_mode:
+                            compressed_mode = src_mode
                         if acf_device and acf_device != user_device:
-                            preview_header = build_acf_header(user_device, compressed_mode)
+                            # 用户更改了 DEVICE_NAME：保留原始 GENERATOR，仅替换 DEVICE_NAME
+                            preview_header = self._update_header_datetime(header)
+                            preview_header = self._replace_header_field(preview_header, 'DEVICE_NAME', user_device)
                         else:
-                            # 从源ACF读取compressed_mode
-                            src_mode = self._parse_compressed_mode_from_header(header)
-                            if src_mode:
-                                compressed_mode = src_mode
-                        preview_header = build_acf_header(user_device, compressed_mode)
+                            # 保持原始 ACF 文件头（含原始 GENERATOR），仅更新 DATE & TIME
+                            preview_header = self._update_header_datetime(header)
                         try:
                             text = preview_header.decode('utf-8')
                         except UnicodeDecodeError:
@@ -899,7 +900,7 @@ class AcfMergeApp:
         self.acf_preview_text.insert('1.0', header_text.rstrip('\n'))
         lines = header_text.rstrip('\n').split('\n')
         max_line_len = max(len(line) for line in lines) if lines else 0
-        # ACF 文件头最长行（GENERATOR）约 48 字符，确保至少 50 + 1 余量
+        # ACF 文件头最长行（DEVICE_NAME）约 28 字符，确保至少 50 + 1 余量
         new_width = max(50, max_line_len + 1)
         self.acf_preview_text.config(width=new_width, state='disabled')
 
@@ -1529,14 +1530,22 @@ class AcfMergeApp:
                         os.path.splitext(os.path.basename(filepath))[0] + '.bin')
                     with open(bin_save_path, 'wb') as f:
                         f.write(payload)
-                    self._log("保存去除文件头后的 BIN: %s" % bin_save_path)
+                    self._log("保存去除文件头后的 BIN: %s" % bin_save_path.replace(os.sep, '/'))
 
             if out_bin:
                 bin_out_path = os.path.join(output_dir, base + '.bin')
                 with open(bin_out_path, 'wb') as f:
                     f.write(bin_data)
                 out_size = os.path.getsize(bin_out_path)
-                self._log("输出 BIN(AS): %s" % bin_out_path)
+                self._log("输出 BIN(AS): %s" % bin_out_path.replace(os.sep, '/'))
+                self._log("  大小: 0x%x (%d bytes)" % (out_size, out_size))
+            elif out_acf and not out_bin:
+                # 仅输出 ACF 时，也保存合并后的 BIN 文件
+                bin_out_path = os.path.join(output_dir, base + '.bin')
+                with open(bin_out_path, 'wb') as f:
+                    f.write(bin_data)
+                out_size = os.path.getsize(bin_out_path)
+                self._log("保存合并后 BIN: %s" % bin_out_path.replace(os.sep, '/'))
                 self._log("  大小: 0x%x (%d bytes)" % (out_size, out_size))
 
             if out_ps:
@@ -1555,7 +1564,7 @@ class AcfMergeApp:
                 with open(ps_out_path, 'wb') as f:
                     f.write(ps_data)
                 out_size = os.path.getsize(ps_out_path)
-                self._log("输出 BIN(PS): %s" % ps_out_path)
+                self._log("输出 BIN(PS): %s" % ps_out_path.replace(os.sep, '/'))
                 self._log("  大小: 0x%x (%d bytes)" % (out_size, out_size))
 
             if out_acf:
@@ -1565,7 +1574,7 @@ class AcfMergeApp:
                     f.write(acf_header)
                     f.write(bin_data)
 
-                self._log("输出 ACF: %s" % acf_out_path)
+                self._log("输出 ACF: %s" % acf_out_path.replace(os.sep, '/'))
                 self._log("  ACF 头部 %s" % header_desc)
                 self._log("  头部大小: %d bytes" % len(acf_header))
                 out_size = os.path.getsize(acf_out_path)
