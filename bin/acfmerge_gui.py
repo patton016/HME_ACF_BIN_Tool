@@ -54,7 +54,7 @@ ACF_HEADER_TEMPLATE = (
     "//      ENCRYPTED: NO\n"
     "//    ENCRYPT_KEY:\n"
     "//COMPRESSED_MODE: {compressed_mode}\n"
-    "//      GENERATOR: HME ACF/BIN Tool V1.3\n"
+    "//      GENERATOR: HME ACF/BIN Tool V1.41\n"
     "//    DATE & TIME: {datetime}\n"
     "//==========================================="
 )

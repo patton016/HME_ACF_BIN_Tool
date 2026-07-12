@@ -1,4 +1,4 @@
-HME ACF/BIN Tool V1.4 - 使用说明
+HME ACF/BIN Tool V1.41 - 使用说明
 =====================================
 
 1. 功能概述
@@ -163,7 +163,7 @@ H1D03 系列器件（H1D03N0Q68、H1D03N0C144）的 BIN 码流格式与标准格
   - COMPRESSED_MODE: 自动确定
     - H1C、H1D、H7（全系列）、HR03 前缀器件: 强制为 NO（不支持码流压缩）
     - 其他器件: 从输入 ACF 文件头提取，或由用户在生成时指定
-  - GENERATOR: 输入含 ACF 时保留原始值；输入均为 BIN 时固定为 "HME ACF/BIN Tool V1.3"
+  - GENERATOR: 输入含 ACF 时保留原始值；输入均为 BIN 时固定为 "HME ACF/BIN Tool V1.41"
   - DATE & TIME: 转换时自动填入系统时间
 - 当输入文件中有 ACF 时，DEVICE_NAME 自动同步为 ACF 中的值
 - 输入文件变化时，ACF 文件头预览区自动刷新
@@ -345,7 +345,7 @@ HME_ACF_BIN_Tool\
 - 开发者: 刘敏 & 吴建文
 - 微信公众号: 老刘记事儿
 - 网站: www.fpga.pw
-- 版本: V1.4
+- 版本: V1.41
 
 18. 系统要求
 -------------

@@ -2,6 +2,11 @@
 
 All notable changes to the HME ACF/BIN Tool will be documented in this file.
 
+## [V1.41] - 2026-07-12
+
+### Fixed
+- 将全部代码和文档（代码 GENERATOR 模板、设计报告.md、README.md、任务总结.md、CHANGELOG.md）的中版本信息统一更新至 V1.41。
+
 ## [V1.4] - 2026-07-12
 
 ### Fixed
