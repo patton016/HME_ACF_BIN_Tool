@@ -1,10 +1,10 @@
-HME ACF/BIN Tool V1.3 - 使用说明
+HME ACF/BIN Tool V1.4 - 使用说明
 =====================================
 
 1. 功能概述
 -----------
-本工具用于 ACF 和 BIN 固件码流文件的合并与转换操作，提供图形界面（GUI）和
-命令行两种使用方式。
+本工具用于 ACF 和 BIN 格式的京微齐力 FPGA 固件码流文件的合并与转换操作，
+提供图形界面（GUI）和命令行两种使用方式。
 
 GUI 模式（推荐）：
 - 双击 HME_ACF_BIN_Tool.exe 启动图形界面
@@ -24,15 +24,29 @@ GUI 模式（推荐）：
 ------------------
 Windows:
   双击 HME_ACF_BIN_Tool.exe 即可运行，无需安装 Python。
-
-Linux (CentOS / Ubuntu):
-  1. 安装 Python 3.8+ 和 tkinter：
-     CentOS: sudo yum install python3 python3-tkinter
-     Ubuntu: sudo apt install python3 python3-tk
-  2. 安装中文字体（GUI 显示中文必需）：
-     CentOS: sudo yum install google-noto-sans-cjk-sc-fonts
-     Ubuntu: sudo apt install fonts-noto-cjk
-  3. 运行：
+  测试情况：已在Win10 x64环境下完成测试。
+  
+Linux(Centos/Ubuntu): 
+  测试情况：已在 CentOS 7.9 和 Ubuntu 22.04.5 环境下完成测试。
+  运行指令：
+  1. 安装中文字体（GUI 显示中文必需）：
+  CentOS: sudo yum install -y google-noto-sans-cjk-fonts
+  Ubuntu: 
+		sudo apt install fonts-noto-cjk
+		fc-cache -fv
+  2. 安装运行 Miniconda3：
+	cd ~/Downloads
+	wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
+	chmod +x Miniconda3-py39_4.12.0-Linux-x86_64.sh
+	./Miniconda3-py39_4.12.0-Linux-x86_64.sh
+	交互式输入 yes，Enter 完成安装
+	source ~/.bashrc
+	conda --version
+  3. 创建虚拟环境并安装 tkinter 和 Tcl/Tk：
+	conda create --prefix ~/miniconda3/envs/hme_acfbin_gui_env python=3.6 -y
+	conda activate hme_acfbin_gui_env
+	conda install tk -y
+  4. 运行：
      cd <工具目录>/bin
      python3 acfmerge_gui.py
 
@@ -328,9 +342,10 @@ HME_ACF_BIN_Tool\
 
 17. 技术信息
 ------------
-- 开发者: 老刘记事儿
+- 开发者: 刘敏 & 吴建文
+- 微信公众号: 老刘记事儿
 - 网站: www.fpga.pw
-- 版本: V1.3
+- 版本: V1.4
 
 18. 系统要求
 -------------
@@ -352,3 +367,7 @@ GUI 模式:
   或使用 PyInstaller 自行打包为 Linux 可执行文件
 - 命令行脚本（acfmerge.py / acfmerge_to_bin.py / binmerge.py）
   跨平台通用，无需修改
+
+20. 免责声明
+-------------
+本软件工具为个人非盈利性开源作品，请谨慎评估使用，如造成商业损失，发布者概不负责。

@@ -2,6 +2,14 @@
 
 All notable changes to the HME ACF/BIN Tool will be documented in this file.
 
+## [V1.4] - 2026-07-12
+
+### Fixed
+- 完成在 CentOS 7.9 和 Ubuntu 22.04.5 环境下的功能测试，修正《README.md》中的 Linux 安装运行指令，指导用户使用 Miniconda3 虚拟环境运行软件
+- Linux 环境下日志区中文字符行高不足导致遮挡，日志区字体从 9pt 增至 10pt 并增加行间距
+- 输出位置路径不存在时自动重置为跟随输入文件，切换输入文件后正确更新输出路径
+- 增加MIT许可证《LICENSE》、《CONTRIBUTING.md》和《CODE_OF_CONDUCT.md》，以符合Github开源项目规范。
+
 ## [V1.3] - 2026-07-11
 
 ### Fixed

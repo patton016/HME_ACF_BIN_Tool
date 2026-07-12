@@ -444,7 +444,7 @@ class AcfMergeApp:
 
         self.log_text = scrolledtext.ScrolledText(
             frame_log, height=2, state='disabled', wrap=tk.WORD,
-            font=('Consolas', 9))
+            font=('Consolas', 10), spacing1=1, spacing3=1)
         self.log_text.pack(fill=tk.BOTH, expand=True)
 
         # 初始状态
@@ -583,6 +583,11 @@ class AcfMergeApp:
 
     def _sync_default_output_dir(self):
         if self._user_set_output_path:
+            # 如果当前输出路径的目录不存在，视为无效，重置为跟随输入文件
+            current = self.var_output_path.get().strip()
+            if current and not os.path.isdir(current):
+                self._user_set_output_path = False
+        if self._user_set_output_path:
             return
         for e in self.file_entries:
             if e.filepath and os.path.isfile(e.filepath):
@@ -591,8 +596,7 @@ class AcfMergeApp:
                     self.var_output_path.set(d)
                 return
         # 所有文件条目都为空时清空输出路径
-        if not self._user_set_output_path:
-            self.var_output_path.set('')
+        self.var_output_path.set('')
 
     def _on_offset_changed(self, index, var):
         self.file_entries[index].offset_digits = var.get()
